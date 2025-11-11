@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: zentrades-proxy
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: UPSTREAM_BASE
+        value: https://services.zentrades.pro
+      - key: DEFAULT_ORIGIN
+        value: https://app.zentrades.pro
+      - key: DEFAULT_REFERER
+        value: https://app.zentrades.pro/
+      - key: DEFAULT_REQUEST_FROM
+        value: WEB_APP
+      - key: ALLOWED_ORIGINS
+        value: "*"   # set to your domains in prod
